@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import { projects, type Project } from "@/data/portfolio";
+import { projects, archive, profile, type Project } from "@/data/portfolio";
+const WEB = ["Tubes-PBKK-Sistem-Kelola-Pengaduan-Pemerintah-Sederhana-", "SI-SURAT", "Laprak-5"];
 export default function Projects({ tr }: { tr: (s: string) => string }) {
   const [filter, setFilter] = useState("All");
   const [open, setOpen] = useState<Project | null>(null);
@@ -14,10 +15,10 @@ export default function Projects({ tr }: { tr: (s: string) => string }) {
   }, [open]);
   return (
     <section id="projects">
-      <h2 className="h2">{tr("⭐ Proyek Unggulan")}</h2>
+      <h2 className="h2">{tr("Proyek")}</h2>
       <div className="mb-6 flex flex-wrap gap-2">
-        {["All", "Machine Learning & AI", "Data Science", "Data & BI", "Web"].map(f => (
-          <button key={f} onClick={() => setFilter(f)} aria-pressed={filter === f} className={`btn ${filter === f ? "border-blue bg-blue text-white" : ""}`}>{f}</button>
+        {["All", "AI, Data & BI", "Web"].map(f => (
+          <button key={f} onClick={() => setFilter(f)} aria-pressed={filter === f} className={`btn ${filter === f ? "border-blue bg-blue text-white" : ""}`}>{f === "All" ? tr("Semua") : f}</button>
         ))}
       </div>
       <motion.div layout className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -30,6 +31,11 @@ export default function Projects({ tr }: { tr: (s: string) => string }) {
             <div className="p-5"><p className="text-sm text-sky">{[x.category, tr(x.period)].filter(Boolean).join(", ")}</p><h3 className="my-2 font-bold">{tr(x.title)}</h3><p className="text-sm text-muted">{tr(x.summary)}</p></div>
           </motion.button>
         ))}
+        {archive.filter(([r]) => filter === "All" || (filter === "Web") === WEB.includes(r)).map(([repo, name, id, en]) => (
+          <motion.a layout key={repo} whileHover={{ y: -4 }} href={`${profile.github}/${repo}`} target="_blank" rel="noreferrer" className="card hover:border-blue">
+            <p className="text-sm text-sky">{WEB.includes(repo) ? "Web" : "AI, Data & BI"} · GitHub ↗</p><h3 className="my-2 font-bold">{name}</h3><p className="text-sm text-muted">{tr("Semua") === "All" ? en : id}</p>
+          </motion.a>
+        ))}
       </motion.div>
       <AnimatePresence>
         {open && (
@@ -41,7 +47,7 @@ export default function Projects({ tr }: { tr: (s: string) => string }) {
               {open.gallery && <div className="mb-4 space-y-3">{open.gallery.map(src => <img key={src} src={src} alt="" onError={e => (e.currentTarget.style.display = "none")} className="w-full rounded-xl border border-line" />)}<p className="text-sm text-muted">{tr("🔒 Aplikasi internal. Kode sumber tidak dipublikasikan.")}</p></div>}
               <h4 className="font-semibold">{tr("Latar belakang")}</h4><p className="mb-3 text-muted">{tr(open.problem)}</p>
               <h4 className="font-semibold">{tr("Solusi")}</h4><p className="mb-3 text-muted">{tr(open.solution)}</p>
-              <ul className="mb-3 text-cyan [.light_&]:text-blue">{open.metrics.map(m => <li key={m}>{m}</li>)}</ul>
+              <ul className="mb-3 text-cyan [.light_&]:text-blue">{open.metrics.map(m => <li key={m}>{tr(m)}</li>)}</ul>
               <p className="mb-4 text-sm text-muted">{open.techStack.join(", ")}</p>
               <div className="flex flex-wrap gap-2">
                 {([["GitHub", open.githubUrl], ["Demo", open.demoUrl], ["Paper", open.paperUrl]] as const).map(([l, u]) => u && <a key={l} href={u} target="_blank" rel="noreferrer" className="btn">{l}</a>)}
