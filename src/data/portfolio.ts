@@ -33,3 +33,11 @@ export const publications = [
   ["TRIBUTE Vol. 6 No. 2, Oktober 2025","Penerapan Pendekatan Adaptive Teaching untuk Meningkatkan Literasi Dasar Anak","https://ejournal.unib.ac.id/tribute/article/view/43808/17775"],
 ];
 export const stack = "Python, PyTorch, TensorFlow, Keras, scikit-learn, Pandas, NumPy, FastAPI, PHP, Laravel, Next.js, Tailwind CSS, Canva, Figma".split(", ");
+
+// Repo lain di GitHub: [kelompok, "nama1 nama2"]
+export const archive = [
+  ["Data & Machine Learning", "Credit_Card_Fraud-UTS_ANN_Kelompok_7- Fundamental_Pemrosesan_Data_Dicoding BMLP_Revisi Final_Project_UAS_AI Final_Project_UAS_AI_Davi-Sulaiman Final_Project_AI"],
+  ["Web Development", "Tubes-PBKK-Sistem-Kelola-Pengaduan-Pemerintah-Sederhana- SI-SURAT WebsiteTravel Responsi WebSederhana Web_Sederhana PBKK Laprak-5"],
+  ["Latihan & Tugas Kuliah", "Task-Coding-Camp Tugas-Coding-Camp PBOTask2_Davi-Sulaiman-G1A022001 PBOTask2 Tugas1PBO-G1A022001 TugasPBO1 UTS_KOMPUTER_PEMROGRAMAN_-NAMA-KELAS- Contoh_Mengumpulkan"],
+  ["Lainnya", "custom-fonts Davisulaiman"],
+];
