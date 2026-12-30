@@ -3,7 +3,7 @@ const cases = [
   ["trilemma", "Reconciling the SME Ecosystem Trilemma", "BRIGAMA IBCC 2026", "Business Case", "Strategi orkestrasi ekosistem UMKM dengan proyeksi pilot 12 bulan dan analisis kelayakan 3 tahun.", "An MSME ecosystem orchestration strategy with a 12-month pilot projection and 3-year feasibility analysis.", "ROI · BCR · Scenario Analysis"],
   ["tresemme", "TRESemmé: Lower the Entry Ticket", "Billions 2026 IBCC", "Semifinal Round", "Merebut kembali pangsa pasar lewat kemasan dan harga per kanal tanpa memotong harga.", "Winning back share with channel-specific packs and pricing, without price cuts.", "SCQA · Five Forces · STP · 4P"],
   ["pepsodent", "Pepsodent: Digital Commerce", "Billions 2026 IBCC", "Preliminary Round", "Transformasi digital commerce dari persaingan harga menuju nilai.", "Shifting digital commerce from price-driven to value-driven.", "VRIO · Business Model Canvas"],
-  ["bakti", "BAKTI PRODUKTIF", "SIAP Impact 2026", "Track Bisnis", "Buku BAKTI: satu laporan uang untuk dua generasi.", "Buku BAKTI: one money report for two generations.", "Persona · Pitch Deck"],
+  ["bakti", "BAKTI PRODUKTIF", "SIAP Impact 2026", "Top 9 Finalist", "Buku BAKTI: satu laporan uang untuk dua generasi.", "Buku BAKTI: one money report for two generations.", "Persona · Pitch Deck"],
 ];
 export default function Business({ L }: { L: (id: string, en: string) => string }) {
   return (

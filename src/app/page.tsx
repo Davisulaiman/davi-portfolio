@@ -3,12 +3,11 @@ import { useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { en } from "@/data/en";
 import Business from "@/components/Business";
-import Flags from "@/components/Flags";
 import Projects from "@/components/Projects";
 import { profile as me, projects, experience, publications, stack, icons } from "@/data/portfolio";
 export default function Home() {
   const [light, setLight] = useState(false);
-  const [tab, setTab] = useState("Organisasi");
+  const [tab, setTab] = useState("Pekerjaan");
   const [copied, setCopied] = useState(false);
   const [isEn, setEn] = useState(false);
   const L = (id: string, e: string) => (isEn ? e : id);
@@ -18,9 +17,9 @@ export default function Home() {
       <nav className="sticky top-0 z-40 border-b border-line bg-bg/70 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 p-3">
           <a href="#" className="font-extrabold">👨‍🚀 davi.dev ✨</a>
-          <div className="order-last flex w-full justify-center gap-6 text-sm text-muted md:order-none md:w-auto">{[["about","Tentang","About"],["projects","Proyek","Projects"],["business","Bisnis","Business"],["skills","Keahlian","Skills"],["resume","Resume","Resume"],["contact","Kontak","Contact"]].map(([h,i,e]) => <a key={h} href={`#${h}`} className="hover:text-ink">{L(i,e)}</a>)}</div>
+          <div className="order-last flex w-full flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-muted md:order-none md:w-auto">{[["about", "Tentang", "About"], ["resume", "Resume", "Resume"], ["projects", "Proyek", "Projects"], ["business", "Bisnis", "Business"], ["experience", "Pengalaman", "Experience"], ["research", "Riset", "Research"], ["skills", "Keahlian", "Skills"], ["contact", "Kontak", "Contact"]].map(([h,i,e]) => <a key={h} href={`#${h}`} className="hover:text-ink">{L(i,e)}</a>)}</div>
           <div className="flex gap-2">
-            <button className="btn" onClick={() => setEn(!isEn)} aria-label="Ganti bahasa / Change language"><span className="flex gap-1.5 py-0.5"><Flags isEn={isEn} /></span></button>
+            <select aria-label="Bahasa / Language" className="btn ml-auto bg-card !px-2 md:ml-0" value={isEn ? "en" : "id"} onChange={e => setEn(e.target.value === "en")}><option value="id">🇮🇩 Indonesia</option><option value="en">🇬🇧 English</option></select>
             <button aria-label="Ganti tema" className="btn !px-2" onClick={() => { document.documentElement.classList.toggle("light", !light); setLight(!light); }}>{light ? <Moon size={18}/> : <Sun size={18}/>}</button>
             
           </div>
@@ -59,13 +58,13 @@ export default function Home() {
         </section>
         <section id="research">
           <h2 className="h2">{L("Riset & Publikasi", "Research & Publications")}</h2>
-          <div className="space-y-3">{publications.map(([v,t,u]) => <article key={t} className="card"><p className="text-sm text-muted">{v}</p><h3 className="font-bold">{t}</h3>{u && <a href={u} target="_blank" rel="noreferrer" className="text-sm text-blue underline">{L("Baca artikel", "Read article")}</a>}</article>)}</div>
+          <div className="space-y-3">{publications.map(([v,t,u]) => <article key={t} className="card"><p className="text-sm text-muted">{v}</p><h3 className="font-bold">{t}</h3>{u && <a href={u} target="_blank" rel="noreferrer" className="text-sm text-blue underline">{u.includes("ieee") ? L("Baca paper di IEEE Xplore ↗", "Read the paper on IEEE Xplore ↗") : L("Baca artikel", "Read article")}</a>}</article>)}</div>
         </section>
-        <section>
+        <section id="skills">
           <h2 className="h2">{L("Keahlian", "Skills")}</h2>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">{[["Data & BI","Power BI, Excel, Stata, analisis dan visualisasi data"],["Business Analysis","Business case, analisis masalah, penyusunan solusi"],["Apps & Automation","Power Apps, Power Automate, SharePoint, Python"],["AI & Web","Machine learning, NLP, Laravel, FastAPI, Next.js"]].map(([t,x]) => <div key={t} className="card"><h3 className="font-bold">{tr(t)}</h3><p className="mt-1 text-sm text-muted">{tr(x)}</p></div>)}</div>
         </section>
-        <div id="skills" className="overflow-hidden" aria-label={stack.join(", ")}><div className="flex w-max animate-marquee">{[...stack,...stack].map((s,i) => <span key={i} className="btn mr-3 whitespace-nowrap">{icons[s] && <img src={`/icons/${icons[s]}.svg`} alt="" className="h-6 w-6 rounded bg-white p-0.5" />}{s}</span>)}</div></div>
+        <div className="overflow-hidden" aria-label={stack.join(", ")}><div className="flex w-max animate-marquee">{[...stack,...stack].map((s,i) => <span key={i} className="btn mr-3 whitespace-nowrap">{icons[s] && <img src={`/icons/${icons[s]}.svg`} alt="" className="h-6 w-6 rounded bg-white p-0.5" />}{s}</span>)}</div></div>
         <footer id="contact" className="card text-center md:p-12">
           <h2 className="h2">{L("Mari Berkolaborasi", "Let’s Collaborate")}</h2>
           <p className="mb-6 text-muted">{L("Terbuka untuk kolaborasi riset dan proyek teknologi.", "Open to research and technology collaborations.")}</p>
@@ -74,6 +73,7 @@ export default function Home() {
             <a className="btn" target="_blank" rel="noreferrer" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${me.email}`}>Email</a><a className="btn" href={me.wa}>WhatsApp</a><a className="btn" href={me.linkedin}>LinkedIn</a><a className="btn" href={me.github}>GitHub</a>
           </div>
         </footer>
+        <p className="border-t border-line pt-6 text-center text-sm text-muted">© {new Date().getFullYear()} Davi Sulaiman. {L("Hak cipta dilindungi.", "All rights reserved.")}</p>
       </main>
     </>
   );
