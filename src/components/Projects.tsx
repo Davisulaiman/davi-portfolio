@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { projects, type Project } from "@/data/portfolio";
-export default function Projects() {
+export default function Projects({ tr }: { tr: (s: string) => string }) {
   const [filter, setFilter] = useState("All");
   const [open, setOpen] = useState<Project | null>(null);
   useEffect(() => {
@@ -14,7 +14,7 @@ export default function Projects() {
   }, [open]);
   return (
     <section id="projects">
-      <h2 className="h2">⭐ Featured Projects</h2>
+      <h2 className="h2">{tr("⭐ Proyek Unggulan")}</h2>
       <div className="mb-6 flex flex-wrap gap-2">
         {["All", "Machine Learning & AI", "Data Science", "Data & BI", "Web"].map(f => (
           <button key={f} onClick={() => setFilter(f)} aria-pressed={filter === f} className={`btn ${filter === f ? "border-blue bg-blue text-white" : ""}`}>{f}</button>
@@ -27,7 +27,7 @@ export default function Projects() {
               <polyline points="40,80 95,35 160,60 215,25 280,70" fill="none" stroke="currentColor" opacity=".3" />
               {[[40,80],[95,35],[160,60],[215,25],[280,70]].map(([cx,cy]) => <text key={cx} x={cx} y={cy + 6} textAnchor="middle" fontSize="18" fill="#fbbf24">★</text>)}
             </svg>
-            <div className="p-5"><p className="text-sm text-sky">{[x.category, x.period].filter(Boolean).join(", ")}</p><h3 className="my-2 font-bold">{x.title}</h3><p className="text-sm text-muted">{x.summary}</p></div>
+            <div className="p-5"><p className="text-sm text-sky">{[x.category, tr(x.period)].filter(Boolean).join(", ")}</p><h3 className="my-2 font-bold">{tr(x.title)}</h3><p className="text-sm text-muted">{tr(x.summary)}</p></div>
           </motion.button>
         ))}
       </motion.div>
@@ -36,11 +36,11 @@ export default function Projects() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(null)} className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4">
             <motion.div role="dialog" aria-modal="true" aria-label={open.title} initial={{ y: 24 }} animate={{ y: 0 }} onClick={e => e.stopPropagation()} className="card max-h-[90vh] w-full max-w-2xl overflow-y-auto !bg-card">
               <button autoFocus onClick={() => setOpen(null)} aria-label="Tutup" className="btn float-right !px-2"><X size={18} /></button>
-              <h3 className="mb-4 pr-12 text-xl font-bold">{open.title}</h3>
+              <h3 className="mb-4 pr-12 text-xl font-bold">{tr(open.title)}</h3>
               {open.image && <img src={open.image} alt={`Tangkapan layar ${open.title}`} className="mb-4 w-full rounded-xl bg-white" />}
-              {open.gallery && <div className="mb-4 space-y-3">{open.gallery.map(src => <img key={src} src={src} alt="" onError={e => (e.currentTarget.style.display = "none")} className="w-full rounded-xl border border-line" />)}<p className="text-sm text-muted">🔒 Aplikasi internal. Kode sumber tidak dipublikasikan.</p></div>}
-              <h4 className="font-semibold">Latar belakang</h4><p className="mb-3 text-muted">{open.problem}</p>
-              <h4 className="font-semibold">Solusi</h4><p className="mb-3 text-muted">{open.solution}</p>
+              {open.gallery && <div className="mb-4 space-y-3">{open.gallery.map(src => <img key={src} src={src} alt="" onError={e => (e.currentTarget.style.display = "none")} className="w-full rounded-xl border border-line" />)}<p className="text-sm text-muted">{tr("🔒 Aplikasi internal. Kode sumber tidak dipublikasikan.")}</p></div>}
+              <h4 className="font-semibold">{tr("Latar belakang")}</h4><p className="mb-3 text-muted">{tr(open.problem)}</p>
+              <h4 className="font-semibold">{tr("Solusi")}</h4><p className="mb-3 text-muted">{tr(open.solution)}</p>
               <ul className="mb-3 text-cyan [.light_&]:text-blue">{open.metrics.map(m => <li key={m}>{m}</li>)}</ul>
               <p className="mb-4 text-sm text-muted">{open.techStack.join(", ")}</p>
               <div className="flex flex-wrap gap-2">
