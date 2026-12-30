@@ -1,0 +1,51 @@
+"use client";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { X } from "lucide-react";
+import { projects, type Project } from "@/data/portfolio";
+export default function Projects() {
+  const [filter, setFilter] = useState("All");
+  const [open, setOpen] = useState<Project | null>(null);
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    addEventListener("keydown", esc);
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => removeEventListener("keydown", esc);
+  }, [open]);
+  return (
+    <section id="projects">
+      <h2 className="h2">Projects</h2>
+      <div className="mb-6 flex flex-wrap gap-2">
+        {["All", "Machine Learning & AI", "Data Science", "Data & BI", "Web"].map(f => (
+          <button key={f} onClick={() => setFilter(f)} aria-pressed={filter === f} className={`btn ${filter === f ? "border-blue bg-blue text-white" : ""}`}>{f}</button>
+        ))}
+      </div>
+      <motion.div layout className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {projects.filter(x => filter === "All" || x.category === filter).map(x => (
+          <motion.button layout key={x.id} whileHover={{ y: -4 }} onClick={() => setOpen(x)} className="card overflow-hidden !p-0 text-left hover:border-blue">
+            {x.image ? <img src={x.image} alt="" loading="lazy" className="aspect-video w-full bg-white object-cover object-left-top" /> : <div className="grid aspect-video place-items-center bg-gradient-to-br from-violet-600 to-blue text-5xl">📊</div>}
+            <div className="p-5"><p className="text-sm text-sky">{[x.category, x.period].filter(Boolean).join(", ")}</p><h3 className="my-2 font-bold">{x.title}</h3><p className="text-sm text-muted">{x.summary}</p></div>
+          </motion.button>
+        ))}
+      </motion.div>
+      <AnimatePresence>
+        {open && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(null)} className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4">
+            <motion.div role="dialog" aria-modal="true" aria-label={open.title} initial={{ y: 24 }} animate={{ y: 0 }} onClick={e => e.stopPropagation()} className="card max-h-[90vh] w-full max-w-2xl overflow-y-auto !bg-card">
+              <button autoFocus onClick={() => setOpen(null)} aria-label="Tutup" className="btn float-right !px-2"><X size={18} /></button>
+              <h3 className="mb-4 pr-12 text-xl font-bold">{open.title}</h3>
+              {open.image && <img src={open.image} alt={`Tangkapan layar ${open.title}`} className="mb-4 w-full rounded-xl bg-white" />}
+              <h4 className="font-semibold">Latar belakang</h4><p className="mb-3 text-muted">{open.problem}</p>
+              <h4 className="font-semibold">Solusi</h4><p className="mb-3 text-muted">{open.solution}</p>
+              <ul className="mb-3 text-cyan [.light_&]:text-blue">{open.metrics.map(m => <li key={m}>{m}</li>)}</ul>
+              <p className="mb-4 text-sm text-muted">{open.techStack.join(", ")}</p>
+              <div className="flex flex-wrap gap-2">
+                {([["GitHub", open.githubUrl], ["Demo", open.demoUrl], ["Paper", open.paperUrl]] as const).map(([l, u]) => u && <a key={l} href={u} target="_blank" rel="noreferrer" className="btn">{l}</a>)}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
