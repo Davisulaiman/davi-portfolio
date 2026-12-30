@@ -32,7 +32,15 @@ export const publications = [
   ["Jurnal Rekursif Vol. 12 No. 2, November 2024","Analisis Klaster Negara Berdasarkan Indikator Sosial-Ekonomi Menggunakan Fuzzy C-Means dan K-Means","https://ejournal.unib.ac.id/rekursif/article/view/38116/16069"],
   ["TRIBUTE Vol. 6 No. 2, Oktober 2025","Penerapan Pendekatan Adaptive Teaching untuk Meningkatkan Literasi Dasar Anak","https://ejournal.unib.ac.id/tribute/article/view/43808/17775"],
 ];
-export const stack = "Python, PyTorch, TensorFlow, Keras, scikit-learn, Pandas, NumPy, FastAPI, PHP, Laravel, Next.js, Tailwind CSS, Canva, Figma".split(", ");
+export const stack = "Python, PyTorch, TensorFlow, Keras, scikit-learn, Pandas, NumPy, FastAPI, Power BI, PHP, Laravel, Next.js, Tailwind CSS, Canva, Figma".split(", ");
+
+export const icons: Record<string, string> = {
+  "Python": "python", "PyTorch": "pytorch", "TensorFlow": "tensorflow",
+  "Keras": "keras", "scikit-learn": "scikitlearn", "Pandas": "pandas",
+  "NumPy": "numpy", "FastAPI": "fastapi", "Power BI": "powerbi",
+  "PHP": "php", "Laravel": "laravel", "Next.js": "nextdotjs",
+  "Tailwind CSS": "tailwindcss", "Canva": "canva", "Figma": "figma",
+};
 
 // Repo lain di GitHub: [kelompok, "nama1 nama2"]
 export const archive = [
