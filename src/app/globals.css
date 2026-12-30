@@ -33,3 +33,4 @@ header>div,header>#resume{animation:reveal .9s ease both}
 header>#resume{animation-delay:.25s}
 header img{animation:bob-y 6s ease-in-out infinite}
 @keyframes bob-y{50%{translate:0 -10px}}
+.light .galaxy::before{background:#fbbf24;box-shadow:0 0 0 .5rem #fde68a88,0 0 40px 14px #fbbf2466;width:3.5rem;height:3.5rem}

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { projects, archive, profile, type Project } from "@/data/portfolio";
@@ -37,6 +38,7 @@ export default function Projects({ tr }: { tr: (s: string) => string }) {
           </motion.a>
         ))}
       </motion.div>
+      {typeof document !== "undefined" && createPortal(
       <AnimatePresence>
         {open && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(null)} className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4">
@@ -55,7 +57,7 @@ export default function Projects({ tr }: { tr: (s: string) => string }) {
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>, document.body)}
     </section>
   );
 }

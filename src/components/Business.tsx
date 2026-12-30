@@ -5,24 +5,44 @@ const cases = [
   ["pepsodent", "Pepsodent: Digital Commerce", "Billions 2026 IBCC", "Preliminary Round", "Transformasi digital commerce dari persaingan harga menuju nilai.", "Shifting digital commerce from price-driven to value-driven.", "VRIO · Business Model Canvas"],
   ["bakti", "BAKTI PRODUKTIF", "SIAP Impact 2026", "Top 9 Finalist", "Buku BAKTI: satu laporan uang untuk dua generasi.", "Buku BAKTI: one money report for two generations.", "Persona · Pitch Deck"],
 ];
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 export default function Business({ L }: { L: (id: string, en: string) => string }) {
+  const [open, setOpen] = useState<string[] | null>(null);
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    addEventListener("keydown", esc);
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => removeEventListener("keydown", esc);
+  }, [open]);
   return (
     <section id="business">
       <h2 className="h2">{L("Studi Kasus Bisnis", "Business Case Studies")}</h2>
       <p className="-mt-4 mb-6 text-muted">{L("Karya tim untuk kompetisi. Angka di dalamnya adalah estimasi, bukan hasil implementasi.", "Team work for competitions. Figures are estimates, not implemented results.")}</p>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {cases.map(([img, title, event, result, id, en, tools]) => (
-          <article key={img} className="card overflow-hidden !p-0">
-            <a href={`/images/business/${img}.webp`} target="_blank"><img src={`/images/business/${img}.webp`} alt={title} loading="lazy" className="aspect-video w-full bg-white object-contain" /></a>
+        {cases.map(c => { const [img, title, event, result, id, en, tools] = c; return (
+          <button key={img} onClick={() => setOpen(c)} className="card overflow-hidden !p-0 text-left hover:border-blue">
+            <img src={`/images/business/${img}.webp`} alt={title} loading="lazy" className="aspect-video w-full bg-white object-contain" />
             <div className="p-5">
               <p className="text-sm font-semibold text-blue">{event} · {result}</p>
               <h3 className="my-2 font-bold">{title}</h3>
               <p className="text-sm text-muted">{L(id, en)}</p>
               <p className="mt-3 text-xs text-muted">{tools}</p>
             </div>
-          </article>
-        ))}
+          </button>
+        ); })}
       </div>
+    {open && createPortal(
+        <div onClick={() => setOpen(null)} className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4">
+          <div role="dialog" aria-modal="true" aria-label={open[1]} onClick={e => e.stopPropagation()} className="card max-h-[90vh] w-full max-w-3xl overflow-y-auto">
+            <button autoFocus onClick={() => setOpen(null)} className="btn float-right">✕</button>
+            <p className="text-sm font-semibold text-blue">{open[2]} · {open[3]}</p>
+            <h3 className="my-2 text-xl font-bold">{open[1]}</h3>
+            <img src={`/images/business/${open[0]}.webp`} alt={open[1]} className="my-3 w-full rounded-xl bg-white" />
+            <p className="text-muted">{L(open[4], open[5])}</p>
+            <p className="mt-3 text-sm text-muted">{open[6]}</p>
+          </div>
+        </div>, document.body)}
     </section>
   );
 }
