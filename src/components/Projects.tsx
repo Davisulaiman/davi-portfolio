@@ -38,6 +38,7 @@ export default function Projects() {
               <button autoFocus onClick={() => setOpen(null)} aria-label="Tutup" className="btn float-right !px-2"><X size={18} /></button>
               <h3 className="mb-4 pr-12 text-xl font-bold">{open.title}</h3>
               {open.image && <img src={open.image} alt={`Tangkapan layar ${open.title}`} className="mb-4 w-full rounded-xl bg-white" />}
+              {open.gallery && <div className="mb-4 space-y-3">{open.gallery.map(src => <img key={src} src={src} alt="" onError={e => (e.currentTarget.style.display = "none")} className="w-full rounded-xl border border-line" />)}<p className="text-sm text-muted">🔒 Aplikasi internal. Kode sumber tidak dipublikasikan.</p></div>}
               <h4 className="font-semibold">Latar belakang</h4><p className="mb-3 text-muted">{open.problem}</p>
               <h4 className="font-semibold">Solusi</h4><p className="mb-3 text-muted">{open.solution}</p>
               <ul className="mb-3 text-cyan [.light_&]:text-blue">{open.metrics.map(m => <li key={m}>{m}</li>)}</ul>

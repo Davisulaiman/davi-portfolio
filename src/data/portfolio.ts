@@ -1,10 +1,10 @@
 export type Category = "Machine Learning & AI" | "Data Science" | "Data & BI" | "Web";
-export interface Project { id: string; title: string; period: string; category: Category; summary: string; problem: string; solution: string; metrics: string[]; techStack: string[]; image: string; githubUrl: string; demoUrl?: string; paperUrl?: string }
+export interface Project { id: string; title: string; period: string; category: Category; summary: string; problem: string; solution: string; metrics: string[]; techStack: string[]; image: string; githubUrl: string; demoUrl?: string; paperUrl?: string; gallery?: string[] }
 export const profile = {
   name: "Davi Sulaiman", tagline: "Machine Learning & Data Science",
   bio: "Lulusan Informatika Universitas Bengkulu. Aku mengolah data, membangun model machine learning, membuat dashboard Power BI, dan mewujudkannya jadi website.",
   email: "davisulaiman1@gmail.com", wa: "https://wa.me/6281373709252",
-  linkedin: "https://linkedin.com/in/davisulaiman/", github: "https://github.com/Davisulaiman",
+  linkedin: "https://www.linkedin.com/in/davi-sulaiman/", github: "https://github.com/Davisulaiman",
 };
 export const highlights = [["S1 Informatika UNIB","Pendidikan"],["ICITCOM 2026","Paper diterima"],["Top 4 YELP 9","Bank Indonesia Institute"],["Distinction Graduate","Coding Camp DBS"]];
 const gh = (r: string) => `https://github.com/Davisulaiman/${r}`;
@@ -19,12 +19,13 @@ export const projects: Project[] = [
   p("student-dropout","Prediksi Dropout Mahasiswa","Data Science","Mei–Jun 2025","Early warning system retensi mahasiswa.","Mengenali mahasiswa berisiko sejak dini.","CRISP-DM pada 285 mahasiswa dan 25 fitur.",["Random Forest hingga 100%"],"Python, scikit-learn, XGBoost",gh("Prediksi_DO_Mahasiswa_UAS_Data_Mining")),
   p("tomato-leaf","Klasifikasi Daun Tomat","Machine Learning & AI","Mei–Jun 2025","CNN untuk empat kondisi daun.","Mendeteksi penyakit daun dari citra.","CNN pada 18.160 citra PlantVillage, dikonversi ke TFLite dan TF.js.",["Akurasi uji 98.70%"],"TensorFlow, Keras, CNN",gh("Klasifikasi_Gambar_CodingCamp")),
   p("sim-praktikum","SIM Praktikum Laboratorium SI UNIB","Web","Sept–Des 2024","Manajemen jadwal, presensi, dan penilaian praktikum.","Administrasi praktikum masih manual.","Aplikasi web Laravel dengan Blade dan Tailwind CSS.",["Proyek mata kuliah PPL"],"Laravel, PHP, Tailwind CSS",gh("PBKKxPPL")),
-  // TODO: ganti judul, ringkasan, gambar, dan link dengan proyek Power BI asli
-  { ...p("powerbi","Dashboard Power BI","Data & BI","","Ceritakan data, KPI, dan insight dashboard-mu di sini.","Masalah apa yang mau dijawab dashboard ini?","Sumber data, proses pengolahan, dan visual yang dibuat.",[],"Power BI",""), image: "" },
+  { ...p("ews","Analisis EWS: Dashboard Harga Pangan","Data & BI","2026","Dashboard Power BI untuk peringatan dini harga pangan.","Pengumpulan data manual memakan waktu dan peringatan bisa terlambat.","Data PIHPS diambil otomatis dengan Python di Google Colab, dianalisis dan diproyeksikan di Stata, lalu divisualisasikan di Power BI.",["10 komoditas pangan","Proyeksi harga 1 minggu"],"Python, Stata, Excel, Power BI",""), image: "", gallery: ["/images/projects/ews-1.webp","/images/projects/ews-2.webp"] },
+  { ...p("findit","Find It: Aplikasi Disposisi Internal","Data & BI","2026","Aplikasi internal untuk dokumen dan disposisi.","Alur disposisi perlu tercatat dan mudah dipantau.","Dibuat di Microsoft Power Apps dengan data di SharePoint dan alur otomatis di Power Automate.",["Aplikasi internal"],"Power Apps, Power Automate, SharePoint",""), image: "", gallery: ["/images/projects/findit-1.webp","/images/projects/findit-2.webp"] },
 ];
 export const experience: Record<string, string[][]> = {
   Organisasi: [["GenBI Wilayah Bengkulu, Staff IT","Jan 2026 – sekarang","Mengembangkan sistem internal organisasi (RUBI)."],["GenBI Komisariat UNIB, Publikasi & Humas","Jan 2026 – sekarang","Komunikasi publik dan publikasi kegiatan."],["KIP-PA, Partner in Academic","Apr 2026 – sekarang","Pendampingan akademik mahasiswa KIP-K."],["ERCOM, Staff Kominfo","2023 – 2024","Media informasi kegiatan riset."],["Mostaneer, Head of Economics, Finance & Investment","2023 – 2024","Memimpin program literasi keuangan dan investasi."]],
   Sertifikasi: [["Coding Camp DBS Foundation x Dicoding","Feb – Jul 2025","Distinction Graduate, Machine Learning Engineer."],["VSGA Digitalent Kominfo","2024","Associate Data Scientist."],["ASEAN Data Science Explorers","2024","SAP Analytics Cloud dan SAP Build Apps."]],
+  "Business Case": [["BRIGAMA IBCC 2026, Team Leader","Top 20 Semi-Finalist","BRI GreenStep: pembiayaan hijau untuk UMKM."],["Billions 2026 IBCC, anggota tim","Preliminary Round","Strategi digital commerce Pepsodent."],["BCA Business Case Competition 2026","Peserta","BCA-MedSCF: pembiayaan rantai pasok medis."],["YELP, Bank Indonesia Institute","Top 4","Youth Economic Leadership Program."]],
   Penghargaan: [["Awardee Beasiswa Bank Indonesia","2026",""],["Top 4 YELP 9, Bank Indonesia Institute","2025",""],["Juara 3 PIM, Bidang Inovasi PKM-KC","2025",""],["Juara 3 Duta Kampus Fakultas Teknik","2024",""],["Juara 3 PIM, Artikel Ilmiah","2023",""]],
 };
 export const publications = [
@@ -32,15 +33,7 @@ export const publications = [
   ["Jurnal Rekursif Vol. 12 No. 2, November 2024","Analisis Klaster Negara Berdasarkan Indikator Sosial-Ekonomi Menggunakan Fuzzy C-Means dan K-Means","https://ejournal.unib.ac.id/rekursif/article/view/38116/16069"],
   ["TRIBUTE Vol. 6 No. 2, Oktober 2025","Penerapan Pendekatan Adaptive Teaching untuk Meningkatkan Literasi Dasar Anak","https://ejournal.unib.ac.id/tribute/article/view/43808/17775"],
 ];
-export const stack = "Python, PyTorch, TensorFlow, Keras, scikit-learn, Pandas, NumPy, FastAPI, Power BI, PHP, Laravel, Next.js, Tailwind CSS, Canva, Figma".split(", ");
-
-export const icons: Record<string, string> = {
-  "Python": "python", "PyTorch": "pytorch", "TensorFlow": "tensorflow",
-  "Keras": "keras", "scikit-learn": "scikitlearn", "Pandas": "pandas",
-  "NumPy": "numpy", "FastAPI": "fastapi", "Power BI": "powerbi",
-  "PHP": "php", "Laravel": "laravel", "Next.js": "nextdotjs",
-  "Tailwind CSS": "tailwindcss", "Canva": "canva", "Figma": "figma",
-};
+export const stack = "Python, PyTorch, TensorFlow, Keras, scikit-learn, Pandas, NumPy, FastAPI, Power BI, Power Apps, Power Automate, SharePoint, Excel, Stata, PHP, Laravel, Next.js, Tailwind CSS, Canva, Figma".split(", ");
 
 // Repo lain di GitHub: [kelompok, "nama1 nama2"]
 export const archive = [
@@ -49,3 +42,4 @@ export const archive = [
   ["Latihan & Tugas Kuliah", "Task-Coding-Camp Tugas-Coding-Camp PBOTask2_Davi-Sulaiman-G1A022001 PBOTask2 Tugas1PBO-G1A022001 TugasPBO1 UTS_KOMPUTER_PEMROGRAMAN_-NAMA-KELAS- Contoh_Mengumpulkan"],
   ["Lainnya", "custom-fonts Davisulaiman"],
 ];
+export const icons: Record<string, string> = {"Excel": "microsoftexcel", "SharePoint": "microsoftsharepoint", "Power Automate": "powerautomate", "Power Apps": "powerapps", 'Python': 'python', 'PyTorch': 'pytorch', 'TensorFlow': 'tensorflow', 'Keras': 'keras', 'scikit-learn': 'scikitlearn', 'Pandas': 'pandas', 'NumPy': 'numpy', 'FastAPI': 'fastapi', 'PHP': 'php', 'Laravel': 'laravel', 'Next.js': 'nextjs', 'Tailwind CSS': 'tailwindcss', 'Canva': 'canva', 'Figma': 'figma', 'Power BI': 'powerbi'};
