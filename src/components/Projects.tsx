@@ -14,7 +14,7 @@ export default function Projects() {
   }, [open]);
   return (
     <section id="projects">
-      <h2 className="h2">Projects</h2>
+      <h2 className="h2">⭐ Featured Projects</h2>
       <div className="mb-6 flex flex-wrap gap-2">
         {["All", "Machine Learning & AI", "Data Science", "Data & BI", "Web"].map(f => (
           <button key={f} onClick={() => setFilter(f)} aria-pressed={filter === f} className={`btn ${filter === f ? "border-blue bg-blue text-white" : ""}`}>{f}</button>
@@ -23,7 +23,10 @@ export default function Projects() {
       <motion.div layout className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {projects.filter(x => filter === "All" || x.category === filter).map(x => (
           <motion.button layout key={x.id} whileHover={{ y: -4 }} onClick={() => setOpen(x)} className="card overflow-hidden !p-0 text-left hover:border-blue">
-            {x.image ? <img src={x.image} alt="" loading="lazy" className="aspect-video w-full bg-white object-cover object-left-top" /> : <div className="grid aspect-video place-items-center bg-gradient-to-br from-violet-600 to-blue text-5xl">📊</div>}
+            <svg viewBox="0 0 320 110" aria-hidden className="w-full bg-gradient-to-br from-violet-500/20 to-sky/10">
+              <polyline points="40,80 95,35 160,60 215,25 280,70" fill="none" stroke="currentColor" opacity=".3" />
+              {[[40,80],[95,35],[160,60],[215,25],[280,70]].map(([cx,cy]) => <text key={cx} x={cx} y={cy + 6} textAnchor="middle" fontSize="18" fill="#fbbf24">★</text>)}
+            </svg>
             <div className="p-5"><p className="text-sm text-sky">{[x.category, x.period].filter(Boolean).join(", ")}</p><h3 className="my-2 font-bold">{x.title}</h3><p className="text-sm text-muted">{x.summary}</p></div>
           </motion.button>
         ))}

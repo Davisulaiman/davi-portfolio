@@ -15,3 +15,5 @@ main{position:relative;isolation:isolate}
 background:radial-gradient(1px 1px at 25px 40px,rgb(var(--ink)/.6),transparent),radial-gradient(1px 1px at 110px 130px,rgb(var(--ink)/.35),transparent),radial-gradient(60% 50% at 80% 10%,rgb(124 58 237/.22),transparent),radial-gradient(90% 40% at 50% 100%,rgb(79 107 237/.22),transparent);
 background-size:170px 170px,210px 210px,100% 100%,100% 100%;
 -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.twinkle{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.3}}
